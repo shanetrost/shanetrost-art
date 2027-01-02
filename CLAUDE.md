@@ -16,6 +16,7 @@ Static HTML in `html/`, served by nginx on Railway. The pages began as a Squares
 - `html/fonts/`: the heading font, self-hosted (licence beside it). It replaced Adobe's Acumin Pro; its weight was tuned to match, so the CSS says 500 but the file is a lighter cut. Body text is Poppins, still loaded from Google Fonts.
 - CSS and JS are cached for 7 days: when changing either, add or bump `?v=` on its link in every page.
 - `/privacy` is `html/privacy.html` (via `try_files $uri.html`). Source of record: `CLAUDE_OS/legal/policies/PRIVACY_shanetrost_art.md`; change both together. It lists who receives visitor data, so adding any third-party file means updating it.
+- Addresses have no `.html`: nginx redirects `.html` and `/work` (see `nginx.conf`). New pages need one absolute canonical tag and a line in `html/sitemap.xml`.
 - Check before shipping: `grep -rniE "squarespace|sqspcdn|typekit" html` finds nothing.
 
 ## CLAUDE_OS End-of-Session Handoff
