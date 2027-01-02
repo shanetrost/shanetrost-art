@@ -1,14 +1,22 @@
 # CLAUDE.md — shanetrost-art
 
-**Type:** Static site (Squarespace export served via Nginx in Docker) for Shane's art portfolio.
+**Type:** Static site (plain HTML, one CSS file, served by Nginx in Docker) for Shane's art portfolio.
 **Status:** LIVE at shanetrost.art, deployed on Railway (Dockerfile build, `railway.toml`).
 **Notes:** Small repo (3 commits as of 2026-08-30) — mostly a Squarespace export wrapped for Railway hosting, not an actively-developed app.
 
 ---
 
-## Not Squarespace (Shane, 2026-09-18)
+## No Squarespace dependency (since 2027-01-01)
 
-Static HTML in `html/`, served by nginx on Railway. The markup is an old Squarespace **export**, so it carries Fluid Engine classes and scroll-reveal scripts, but nothing is edited in Squarespace (only shanetrost.com is on Squarespace). `/privacy` is `html/privacy.html` (via `try_files $uri.html`) and is linked from every footer under ©2025 Shane Trost. Layout gotcha: footer text fades in only on a real wheel scroll, and locally served copies never reveal, so check layout on the live page (swapping markup in via DevTools works).
+Static HTML in `html/`, served by nginx on Railway. The pages began as a Squarespace export, so the markup keeps its class names, but nothing loads from Squarespace or Adobe any more.
+
+- `html/site.css`: every shared rule, trimmed to what these pages use. Adding markup with a class the site did not use before means adding its CSS too. Small page-specific grid rules stay inline in each page.
+- `html/site.js`: spaces the first section below the fixed header, and runs the mobile menu. Nothing else needs JavaScript.
+- `html/images/`: all pictures, with root-relative paths (`/images/...`). The same picture used twice is stored once.
+- `html/fonts/`: the heading font, self-hosted (licence beside it). It replaced Adobe's Acumin Pro; its weight was tuned to match, so the CSS says 500 but the file is a lighter cut. Body text is Poppins, still loaded from Google Fonts.
+- CSS and JS are cached for 7 days: when changing either, add or bump `?v=` on its link in every page.
+- `/privacy` is `html/privacy.html` (via `try_files $uri.html`). Source of record: `CLAUDE_OS/legal/policies/PRIVACY_shanetrost_art.md`; change both together. It lists who receives visitor data, so adding any third-party file means updating it.
+- Check before shipping: `grep -rniE "squarespace|sqspcdn|typekit" html` finds nothing.
 
 ## CLAUDE_OS End-of-Session Handoff
 
